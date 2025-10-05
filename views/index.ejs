@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>notes</title>
+    <link rel="stylesheet" href="../stylesheets/style.css">
+</head>
+<body>
+
+    <!-- main start here -->
+      <div class="main">
+
+        <h1 class="heading">
+            NOTEPAD - Write your notes Here!!
+        </h1>
+<!-- form start here -->
+        <div class="form">
+            <form action="/create" method="post">
+                <input class="tittle" type="text" placeholder="Tittle goes here!!" name="title" >
+                <textarea class="textarea" placeholder="Write your task details here!!" name="details"></textarea>
+                <input class="submit" type="submit" value="Create task">
+            </form>
+        </div>
+<!-- form ends here  -->
+
+        <h1 class="taskh1">Your Tasks!!</h1>
+
+        <!-- tasks start here -->
+        <div class="tasks11">
+
+            <% if(files.length >0 ){  %>
+                <% files.forEach(function(val){  %>
+                                <div class="task" >
+                                    <div class="flex11" style="display: flex; gap: 20px;" >
+                                        <h2><%= val %></h2>
+                                        <a style="margin-top: 6px; font-weight: bold; color: rgb(248, 84, 84); font-size: small;" href="/edit/<%= val %>">Edit filename</a>
+                                    </div>
+
+                                    <a href="/file/<%= val %>">Read more</a>
+                                </div>
+                <% }) %>
+           <% }else{ %>
+            <h2 class="notask">No tasks yet...</h2>
+           <%  } %>
+
+        </div>
+        <!-- tasks ends here -->
+
+      </div>
+<!-- main ends here -->
+
+</body>
+</html>
